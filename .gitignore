@@ -1,0 +1,47 @@
+﻿# Maven build output
+target/
+
+# IDE files
+.vscode/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Local environment / secrets
+.env
+*.env
+local.properties
+
+# Tomcat local files
+apache-tomcat*/
+webapps/
+work/
+temp/
+
+# Backup files
+*.bak
+*.tmp
+*.old
+
+# Local startup script contains local paths/password
+start-tomcat.ps1
+
+# GitHub/Copilot generated modernization files
+.github/
+
+# ZIP backups
+*.zip
+
+# Node files not needed for Java JSP project
+package-lock.json
+node_modules/
