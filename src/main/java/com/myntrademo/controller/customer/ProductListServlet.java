@@ -1,5 +1,10 @@
 package com.myntrademo.controller.customer;
 
+import java.io.IOException;
+import java.sql.SQLException;
+import java.util.List;
+import java.util.Locale;
+
 import com.myntrademo.constant.AttributeConstants;
 import com.myntrademo.constant.CatalogConstants;
 import com.myntrademo.constant.RouteConstants;
@@ -8,6 +13,7 @@ import com.myntrademo.dto.catalog.CategoryDto;
 import com.myntrademo.dto.catalog.ProductFilterRequest;
 import com.myntrademo.service.ProductCatalogService;
 import com.myntrademo.service.impl.ProductCatalogServiceImpl;
+import com.myntrademo.util.DemoDataProvider;
 import com.myntrademo.util.ValidationUtil;
 
 import jakarta.servlet.ServletException;
@@ -15,11 +21,6 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-
-import java.io.IOException;
-import java.sql.SQLException;
-import java.util.List;
-import java.util.Locale;
 
 @WebServlet(RouteConstants.PRODUCTS)
 public class ProductListServlet extends HttpServlet {
@@ -64,10 +65,13 @@ public class ProductListServlet extends HttpServlet {
             request.getRequestDispatcher(ViewConstants.PRODUCTS_VIEW).forward(request, response);
 
         } catch (SQLException exception) {
-            request.setAttribute(AttributeConstants.ERROR_MESSAGE, "Unable to load products. Please try again.");
+            request.setAttribute(AttributeConstants.PRODUCT_PAGE, DemoDataProvider.getFallbackProductListPage(buildFilterRequest(request, List.of())));
+            request.setAttribute(AttributeConstants.CATEGORIES, List.of());
+            request.setAttribute(AttributeConstants.BRANDS, List.of());
             request.setAttribute(AttributeConstants.FILTER, new ProductFilterRequest());
             request.setAttribute(AttributeConstants.CURRENCY_SYMBOL, CatalogConstants.DEFAULT_CURRENCY_SYMBOL);
             request.setAttribute(PAGE_TITLE, "Products");
+            request.setAttribute(ACTIVE_SECTION, "");
             request.getRequestDispatcher(ViewConstants.PRODUCTS_VIEW).forward(request, response);
         }
     }

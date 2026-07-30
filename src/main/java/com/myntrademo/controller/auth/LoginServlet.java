@@ -1,5 +1,9 @@
 package com.myntrademo.controller.auth;
 
+import java.io.IOException;
+import java.sql.SQLException;
+import java.util.Optional;
+
 import com.myntrademo.constant.AttributeConstants;
 import com.myntrademo.constant.MessageConstants;
 import com.myntrademo.constant.RequestParamConstants;
@@ -9,6 +13,7 @@ import com.myntrademo.dto.AuthenticatedUser;
 import com.myntrademo.dto.LoginRequest;
 import com.myntrademo.service.AuthService;
 import com.myntrademo.service.impl.AuthServiceImpl;
+import com.myntrademo.util.DemoDataProvider;
 
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
@@ -16,9 +21,6 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
-
-import java.io.IOException;
-import java.sql.SQLException;
 
 @WebServlet(RouteConstants.LOGIN)
 public class LoginServlet extends HttpServlet {
@@ -45,11 +47,23 @@ public class LoginServlet extends HttpServlet {
             response.sendRedirect(request.getContextPath() + RouteConstants.HOME);
 
         } catch (IllegalArgumentException exception) {
+            Optional<AuthenticatedUser> demoUser = DemoDataProvider.authenticateDemoUser(loginRequest);
+            if (demoUser.isPresent()) {
+                createAuthenticatedSession(request, demoUser.get());
+                response.sendRedirect(request.getContextPath() + RouteConstants.HOME);
+                return;
+            }
             request.setAttribute(AttributeConstants.ERROR_MESSAGE, exception.getMessage());
             request.setAttribute(RequestParamConstants.EMAIL, loginRequest.getEmail());
             request.getRequestDispatcher(ViewConstants.LOGIN_VIEW).forward(request, response);
 
         } catch (SQLException exception) {
+            Optional<AuthenticatedUser> demoUser = DemoDataProvider.authenticateDemoUser(loginRequest);
+            if (demoUser.isPresent()) {
+                createAuthenticatedSession(request, demoUser.get());
+                response.sendRedirect(request.getContextPath() + RouteConstants.HOME);
+                return;
+            }
             request.setAttribute(AttributeConstants.ERROR_MESSAGE, MessageConstants.SERVER_ERROR);
             request.setAttribute(RequestParamConstants.EMAIL, loginRequest.getEmail());
             request.getRequestDispatcher(ViewConstants.LOGIN_VIEW).forward(request, response);
