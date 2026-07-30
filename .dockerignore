@@ -1,13 +1,7 @@
+# Docker build artifacts
+
 target/
 .git/
-.github/
-.vscode/
-.idea/
-.settings/
-.classpath
-.project
-*.log
-*.zip
-start-tomcat.ps1
-node_modules/
-package-lock.json
+.gitignore
+README.md
+pom.xml.bak
